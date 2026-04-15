@@ -1,0 +1,21 @@
+encoder:
+  type: sage
+  checkpoint: artifacts/runs/pairwise/sage/seed-42/best_model.pt
+  freeze: true
+
+head:
+  type: symmetric_polynomial
+  hidden_dim: 64
+
+negative_sampling:
+  strategy: hard
+  ratio: 1.0
+
+training:
+  lr: 0.001
+  encoder_lr_scale: 0.1
+  weight_decay: 0.0
+  epochs: 100
+  patience: 10
+  batch_size: 256
+  threshold: 0.5

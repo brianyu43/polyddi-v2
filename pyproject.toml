@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polyddi"
+version = "0.1.0"
+description = "PolyDDI v2 bootstrap for research-friendly data preparation."
+readme = "PolyDDI_v2_Rebuild_Plan.md"
+requires-python = "==3.11.*"
+dependencies = [
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  "pyarrow>=12,<20",
+  "PyYAML>=6,<7",
+  "scikit-learn>=1.5,<2",
+  "torch>=2.4,<2.7",
+  "torch-geometric>=2.6,<3",
+  "PyTDC>=1.1,<2",
+  "rdkit>=2023.9,<2026",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+]
+
+[tool.setuptools.packages.find]
+include = ["polyddi*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "real_data: opt-in smoke tests that touch real external datasets",
+]
