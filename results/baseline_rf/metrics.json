@@ -1,0 +1,65 @@
+{
+  "baseline": "morgan_rf_concat",
+  "config": {
+    "feature": "canonical_concat_3x_morgan_fp",
+    "feature_dim": 3072,
+    "model": "sklearn.RandomForestClassifier",
+    "n_estimators": 500,
+    "nbits": 1024,
+    "negative_ratio": 1.0,
+    "negative_strategy": "hard",
+    "radius": 2,
+    "split": "drug_level"
+  },
+  "per_seed": [
+    {
+      "metrics": {
+        "auprc": 0.6013961788552515,
+        "auroc": 0.6312623885306928
+      },
+      "n_test_positive": 477,
+      "n_test_total": 954,
+      "n_train_positive": 1280,
+      "n_train_total": 2560,
+      "seed": 42
+    },
+    {
+      "metrics": {
+        "auprc": 0.6376829747787507,
+        "auroc": 0.6518993183286527
+      },
+      "n_test_positive": 477,
+      "n_test_total": 954,
+      "n_train_positive": 1280,
+      "n_train_total": 2560,
+      "seed": 43
+    },
+    {
+      "metrics": {
+        "auprc": 0.6415679879422852,
+        "auroc": 0.6607729124639057
+      },
+      "n_test_positive": 477,
+      "n_test_total": 954,
+      "n_train_positive": 1280,
+      "n_train_total": 2560,
+      "seed": 44
+    }
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "summary": {
+    "auprc_mean": 0.6268823805254291,
+    "auprc_std": 0.02215701217447722,
+    "auroc_mean": 0.6479782064410837,
+    "auroc_std": 0.015140974028420628,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  }
+}
