@@ -1,0 +1,8 @@
+dataset: drugbank
+fp:
+  method: morgan
+  nbits: 1024
+  radius: 2
+pairwise_split: tdc_standard
+output_dir: artifacts/data/drugbank
+

@@ -1,0 +1,17 @@
+faers:
+  raw_dir: data/faers/smoke
+  quarters: ["2023Q1"]
+  max_drugs_per_case: 4
+  roles: ["PS", "SS", "C", "I"]
+
+signal:
+  min_case_count: 3
+  prr_threshold: 2.0
+  chi2_threshold: 3.84
+  require_emergent: true
+
+mapping:
+  enable_rxnorm: false
+  fuzzy_threshold: 0.85
+  salt_strip: true
+  manual_review_fuzzy_min: 0.7

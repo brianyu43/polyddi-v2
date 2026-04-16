@@ -1,8 +1,8 @@
-# Artifacts (large, stored in GCS)
-artifacts/
+# Artifacts (large, stored in GCS) — anchored to repo root only
+/artifacts/
 
-# Raw data
-data/
+# Raw data — anchored to repo root only (the package's polyddi/data/ is tracked)
+/data/
 
 # Python
 __pycache__/
