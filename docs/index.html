@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolyDDI &mdash; Higher-Order Drug-Drug Interaction Prediction</title>
+  <meta name="description" content="PolyDDI is an open-source PyTorch framework for predicting emergent 3-drug interactions using Graph Neural Networks and FDA FAERS adverse-event mining.">
+  <meta name="keywords" content="drug-drug interaction, polypharmacy, graph neural networks, GraphSAGE, drug discovery, bioinformatics, adverse drug reactions, PyTorch, deep learning, FAERS, DrugBank">
+  <meta name="author" content="brianyu43">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PolyDDI: Higher-Order Drug-Drug Interaction Prediction">
+  <meta property="og:description" content="Predicting emergent adverse effects from 3+ drug combinations using GNNs. AUROC 0.763 on hard-negative 3-way DDI prediction.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://brianyu43.github.io/PolyDDI/">
+
+  <style>
+    :root {
+      --primary: #1a6b4a;
+      --primary-light: #e8f5ee;
+      --text: #1a1a2e;
+      --text-muted: #555;
+      --bg: #fafbfc;
+      --card-bg: #fff;
+      --border: #e1e4e8;
+      --code-bg: #f0f2f5;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0d4b33 0%, #1a6b4a 50%, #2a8c6a 100%);
+      color: #fff;
+      padding: 4rem 1.5rem 3rem;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.6rem; margin-bottom: 0.6rem; font-weight: 700; letter-spacing: -0.02em; }
+    .hero .tagline { font-size: 1.15rem; opacity: 0.9; max-width: 640px; margin: 0 auto 1.6rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.15s;
+      margin-top: 1.4rem;
+    }
+    .btn:hover { opacity: 0.88; text-decoration: none; }
+    .btn-light { background: #fff; color: var(--primary); }
+    .btn-outline { border: 2px solid #fff; color: #fff; margin-left: 0.6rem; }
+
+    /* Container */
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Sections */
+    section { padding: 3rem 0; }
+    section h2 { font-size: 1.6rem; margin-bottom: 1rem; color: var(--primary); }
+    section h3 { font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+    section p { color: var(--text-muted); margin-bottom: 1rem; }
+
+    /* Results table */
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th, td { text-align: left; padding: 0.6rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--primary-light); font-weight: 600; font-size: 0.9rem; }
+    td { font-size: 0.9rem; }
+    tr:last-child td { border-bottom: none; }
+    .highlight-row { background: var(--primary-light); font-weight: 600; }
+
+    /* Architecture diagram */
+    .arch-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Feature cards */
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.4rem;
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 0.4rem; margin-top: 0; }
+    .card p { font-size: 0.9rem; margin-bottom: 0; }
+
+    /* Findings list */
+    .findings { list-style: none; padding: 0; }
+    .findings li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted); }
+    .findings li:last-child { border-bottom: none; }
+    .findings li strong { color: var(--text); }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Code block */
+    .code-block {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 1.2rem 1.4rem;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .code-block .comment { color: #64748b; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.8rem; }
+      .hero .tagline { font-size: 1rem; }
+      .btn-outline { margin-left: 0; margin-top: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <h1>PolyDDI</h1>
+    <p class="tagline">Higher-order drug-drug interaction prediction using Graph Neural Networks. Predicting emergent adverse effects from 3+ drug combinations for safer polypharmacy.</p>
+    <div>
+      <a class="btn btn-light" href="https://github.com/brianyu43/PolyDDI">View on GitHub</a>
+      <a class="btn btn-outline" href="https://github.com/brianyu43/PolyDDI/tree/v2#quick-start">Quick Start</a>
+    </div>
+  </header>
+
+  <!-- What is PolyDDI -->
+  <section>
+    <div class="container">
+      <h2>What is PolyDDI?</h2>
+      <p>
+        Pairwise drug-drug interactions are well-studied, but patients on polypharmacy often take three or more drugs simultaneously.
+        <strong>Emergent interactions</strong> &mdash; adverse effects that arise only when 3+ drugs are combined &mdash; remain largely unexplored computationally.
+      </p>
+      <p>
+        PolyDDI tackles this problem with a GNN-based pipeline built in PyTorch:
+      </p>
+      <div class="features">
+        <div class="card">
+          <h3>GraphSAGE Drug Encoder</h3>
+          <p>Learns drug embeddings from 191K pairwise DDIs (DrugBank via TDC) over a graph of 1,706 drugs, with finetuning on triplet signal for +0.178 AUROC gain.</p>
+        </div>
+        <div class="card">
+          <h3>FAERS Signal Mining</h3>
+          <p>Mines emergent 3-way adverse event signals from 8 quarters of FDA FAERS reports (2023Q1&ndash;2024Q4) using Proportional Reporting Ratios with FDR correction.</p>
+        </div>
+        <div class="card">
+          <h3>Hard Negative Evaluation</h3>
+          <p>Permutation-validated evaluation with hard negatives (replace 1 drug in positive triplet), giving honest AUROC 0.763 vs. inflated 0.941 with random negatives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section style="background:#fff;">
+    <div class="container">
+      <h2>Key Results</h2>
+      <table>
+        <thead>
+          <tr><th>Setting</th><th>Test AUROC</th><th>Interpretation</th></tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row"><td>Finetuned SAGE + Hard Neg</td><td>0.763</td><td>Realistic performance</td></tr>
+          <tr><td>Finetuned SAGE + Random Neg</td><td>0.941</td><td>Upper bound (trivial negatives)</td></tr>
+          <tr><td>Frozen SAGE + Hard Neg</td><td>0.585</td><td>Pairwise embedding alone</td></tr>
+          <tr><td>Random Split + Random Neg</td><td>0.988</td><td>Memorization ceiling</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Key Findings</h3>
+      <ul class="findings">
+        <li><strong>Permutation test confirms</strong> random negatives are trivial (shuffled AUROC 0.99, p=1.0)</li>
+        <li><strong>Hard negatives give honest performance:</strong> 0.763 AUROC</li>
+        <li><strong>Finetuning adds +0.178</strong> over frozen encoder (0.763 vs 0.585)</li>
+        <li><strong>Drug-level split</strong> reveals cold-start challenge &mdash; transductive limitation</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Pipeline -->
+  <section>
+    <div class="container">
+      <h2>Pipeline</h2>
+      <div class="arch-box">DrugBank (TDC)          FAERS (FDA)
+     |                       |
+01_prepare_data       03_mine_faers (&times;8 quarters)
+     |                       |
+00_build_vocabulary   04_map_drugs (&times;8 quarters)
+     |                       |
+     |               05_merge_mapped_triplets
+     |                       |
+     |               06_prepare_triplets
+     |                       |
+02_train_pairwise            |
+     |                       |
+     +-------+-------+-------+
+             |
+     07_train_triplet (&times;6 configs)
+             |
+     08_permutation_test
+     09_analyze_results
+     10_summary_table
+     11_case_study</div>
+    </div>
+  </section>
+
+  <!-- Quick Start -->
+  <section style="background:#fff;">
+    <div class="container">
+      <h2>Quick Start</h2>
+      <div class="code-block"><span class="comment"># Clone and set up</span>
+git clone https://github.com/brianyu43/PolyDDI.git
+cd PolyDDI &amp;&amp; git checkout v2
+conda create -n polyddi python=3.11 &amp;&amp; conda activate polyddi
+pip install -r requirements.txt
+
+<span class="comment"># Reproduce all results</span>
+python scripts/reproduce.py --seed 42 --faers-raw-dir data/faers/raw</div>
+    </div>
+  </section>
+
+  <!-- Limitations & Next -->
+  <section>
+    <div class="container">
+      <h2>Known Limitations</h2>
+      <div class="features">
+        <div class="card">
+          <h3>Transductive</h3>
+          <p>Cannot predict for drugs absent from the training graph. Inductive molecular encoders (SMILES/atom-level GNN) are the planned next step.</p>
+        </div>
+        <div class="card">
+          <h3>Noisy Ground Truth</h3>
+          <p>FAERS data contains observation bias, reporting bias, and confounding. Signals are statistical associations, not confirmed causal interactions.</p>
+        </div>
+        <div class="card">
+          <h3>Trivial Negative Problem</h3>
+          <p>Random negative sampling inflates evaluation metrics. Hard negatives provide a more honest performance estimate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Citation -->
+  <section style="background:#fff;">
+    <div class="container">
+      <h2>Citation</h2>
+      <div class="code-block">@misc{polyddi2026,
+  title   = {PolyDDI: Higher-Order Drug-Drug Interaction Prediction
+             with Graph Neural Networks},
+  year    = {2026},
+  url     = {https://github.com/brianyu43/PolyDDI}
+}</div>
+    </div>
+  </section>
+
+  <!-- Data Sources -->
+  <section>
+    <div class="container">
+      <h2>Data Sources</h2>
+      <table>
+        <thead>
+          <tr><th>Source</th><th>Access</th><th>Usage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="https://tdcommons.ai/">DrugBank via TDC</a></td><td>Open</td><td>1,706 drugs, 191K pairwise DDIs</td></tr>
+          <tr><td><a href="https://fis.fda.gov/extensions/FPD-QDE-FAERS/">FDA FAERS</a></td><td>Open</td><td>8 quarters of adverse event reports (2023Q1&ndash;2024Q4)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>PolyDDI is released under the MIT License.</p>
+    <p style="margin-top:0.4rem;">
+      <a href="https://github.com/brianyu43/PolyDDI">GitHub</a>
+    </p>
+  </footer>
+
+</body>
+</html>
