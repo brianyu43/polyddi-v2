@@ -1,0 +1,114 @@
+{
+  "baseline": "tanimoto_morgan",
+  "config": {
+    "aggregations": [
+      "mean",
+      "max",
+      "min"
+    ],
+    "nbits": 1024,
+    "negative_ratio": 1.0,
+    "negative_strategy": "hard",
+    "radius": 2,
+    "split": "drug_level"
+  },
+  "per_seed": [
+    {
+      "metrics": {
+        "max": {
+          "auprc": 0.543352675607675,
+          "auroc": 0.5241793353814239
+        },
+        "mean": {
+          "auprc": 0.5391723662169119,
+          "auroc": 0.5256033296854468
+        },
+        "min": {
+          "auprc": 0.5271321364232014,
+          "auroc": 0.5183910622382202
+        }
+      },
+      "n_test_positive": 477,
+      "n_test_total": 954,
+      "seed": 42
+    },
+    {
+      "metrics": {
+        "max": {
+          "auprc": 0.5317203448496878,
+          "auroc": 0.5160177383981822
+        },
+        "mean": {
+          "auprc": 0.5341803335034855,
+          "auroc": 0.5221971704705775
+        },
+        "min": {
+          "auprc": 0.5332177434121852,
+          "auroc": 0.5270075462908025
+        }
+      },
+      "n_test_positive": 477,
+      "n_test_total": 954,
+      "seed": 43
+    },
+    {
+      "metrics": {
+        "max": {
+          "auprc": 0.5391212603834614,
+          "auroc": 0.535729511402942
+        },
+        "mean": {
+          "auprc": 0.537943836516541,
+          "auroc": 0.5286688729788291
+        },
+        "min": {
+          "auprc": 0.5322477443089794,
+          "auroc": 0.5131016266058392
+        }
+      },
+      "n_test_positive": 477,
+      "n_test_total": 954,
+      "seed": 44
+    }
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "summary": {
+    "max": {
+      "auprc_mean": 0.5380647602802747,
+      "auprc_std": 0.005887692592758973,
+      "auroc_mean": 0.525308861727516,
+      "auroc_std": 0.009904310731831944,
+      "seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "mean": {
+      "auprc_mean": 0.5370988454123128,
+      "auprc_std": 0.002601077685815718,
+      "auroc_mean": 0.5254897910449511,
+      "auroc_std": 0.0032373448389061044,
+      "seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "min": {
+      "auprc_mean": 0.5308658747147886,
+      "auprc_std": 0.0032696828267591237,
+      "auroc_mean": 0.5195000783782874,
+      "auroc_std": 0.0070189805648939564,
+      "seeds": [
+        42,
+        43,
+        44
+      ]
+    }
+  }
+}
