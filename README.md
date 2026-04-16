@@ -1,6 +1,6 @@
-# PolyDDI v2
+# PolyDDI v2: Higher-Order Drug-Drug Interaction Prediction
 
-GNN-based prediction of emergent drug-drug-drug interactions from FDA adverse event reports.
+**PolyDDI** is an open-source PyTorch framework for predicting emergent drug-drug-drug interactions — adverse effects that arise only when three or more drugs are taken together and cannot be predicted from any pairwise combination. It uses Graph Neural Networks (GraphSAGE) trained on DrugBank pairwise DDI data and mines higher-order interaction signals from FDA FAERS adverse-event reports, achieving **AUROC 0.763** on hard-negative 3-way DDI prediction with finetuned encoders.
 
 ## Key Results
 
@@ -37,6 +37,12 @@ Inductive molecular encoder (SMILES/atom-level GNN)로의 확장.
 현재 v2 결과가 baseline 비교 대상이 됨.
 
 ## Quick Start
+
+```bash
+git clone https://github.com/brianyu43/PolyDDI.git
+cd PolyDDI
+git checkout v2
+```
 
 ### Requirements
 
@@ -155,3 +161,18 @@ artifacts/
 - **DrugBank** (via TDC) -- pairwise DDI graph with 1,706 drugs and 191,808 edges
 - **DrugBank Open Vocabulary** -- drug name/synonym mapping for FAERS linkage
 - **FDA FAERS** -- 8 quarters (2023Q1-2024Q4) of adverse event reports
+
+## Citation
+
+```bibtex
+@misc{polyddi2026,
+  title   = {PolyDDI: Higher-Order Drug-Drug Interaction Prediction
+             with Graph Neural Networks},
+  year    = {2026},
+  url     = {https://github.com/brianyu43/PolyDDI}
+}
+```
+
+## License
+
+MIT License
