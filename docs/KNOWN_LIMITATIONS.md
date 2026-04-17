@@ -73,3 +73,81 @@ re-running M2 pretraining under a drug-level edge split, which is
 outside the scope of this paper. Future work should address this by
 evaluating with a pairwise graph that genuinely excludes $E$ from its
 training edges.
+
+## Hard-negative structural bias on pairwise aggregation
+
+**Scope:** affects any baseline that scores a triplet by aggregating the
+three pair scores with a fixed operator (A1 Tanimoto, A3-main, A3-supp).
+May also influence A2 (Morgan+RF) in a subtler way.
+
+**The bias.** The hard-negative sampler replaces exactly one drug in a
+source positive (METHODOLOGY.md §2.4). Under canonical ordering this
+leaves **two of the three pairs identical to the source positive's
+pairs**; only the pair that crosses the swapped slot is new.
+Consequently:
+
+| Aggregation | What it can see on a hard neg | Expected behavior |
+|---|---|---|
+| `max` | Dominated by the two pairs shared with the positive, whose logits reflect a real positive pair. | Near-random between positive and its hard-neg. |
+| `mean` | Average of 2 positive-derived pair logits + 1 swap-dependent logit. The swap signal is diluted 1/3. | Weak discrimination. |
+| `min` | If the swapped pair has the lowest pairwise score, `min` isolates the swap signal. | Strongest of the three. |
+
+The A3-main and A3-supp results match this prediction exactly: `min` > `mean` > `max` at roughly random in both configurations.
+
+**Sub-finding from A3-supp.** The v2-finetuned encoder, relative to the
+M2 encoder, **consistently improves `min` and degrades `max`** across all
+3 seeds:
+
+| seed | mean Δ | max Δ | min Δ |
+|---|---|---|---|
+| 42 | +0.006 | −0.012 | +0.023 |
+| 43 | +0.009 | −0.010 | +0.016 |
+| 44 | −0.008 | −0.029 | +0.007 |
+
+Interpretation: triplet fine-tuning pushes the encoder to make
+swap-corrupted pairs look more distinguishable (improving the `min`
+view), at the cost of making the strongest pair signal slightly less
+reliable (degrading the `max` view). The encoder reallocates
+representational capacity toward detecting the swap-induced anomaly.
+Appendix-level finding; does not change the headline 3-way
+decomposition.
+
+**Possible effect on A2 (Morgan+RF).** RF has no explicit pair structure
+in its input — the 3 drug Morgan FPs are concatenated in canonical
+order into a single 3072-dim vector. But because hard negatives and
+positives differ in exactly one slot (under canonical ordering, the
+differing slot is at a random position 0, 1, or 2), RF may be learning
+a "which slot is anomalous?" rule rather than a genuine 3-way
+interaction rule. The A2 AUROC 0.648 therefore mixes (i) a real
+learned triplet function with (ii) exploitation of this structural
+bias. We cannot isolate the two in the current design.
+
+**Future work:** evaluate with a **multi-drug-swap hard negative**
+(corrupt 2 of the 3 slots). This would:
+
+- Remove the 2-shared-pair structure, so `mean` and `max` stop being
+  dominated by positive-derived pairs.
+- Force RF to learn a genuine triplet discriminator rather than a
+  single-slot-anomaly detector.
+- Give the triplet head a genuinely harder task — the current
+  v2 AUROC 0.763 may drop, but the resulting number is more
+  interpretable as 3-way modeling quality.
+
+## Scope of the "irreducible to pair aggregation" claim
+
+The A3 3-way decomposition shows that adding the triplet head improves
+test AUROC by +17.7pt over a frozen-encoder pairwise-avg baseline. This
+strongly supports the claim that **fixed aggregations of pairwise scores
+(mean, max, min) cannot recover the triplet-head gain**.
+
+It does **not** yet show that a **learned aggregation** cannot recover
+it. An MLP trained on the 3 pair logits (with or without canonical
+ordering of those logits) could in principle close some of the 17.7pt
+gap. Until that baseline is measured (A3-supp2), the paper's claim
+should be phrased as "cannot be recovered by fixed aggregation" rather
+than "irreducible to pairwise information". The stronger phrasing is
+only warranted if a learned-aggregation baseline also fails to close
+the gap.
+
+The A3-supp2 baseline in `scripts/b3m_baseline_pairwise_mlp.py` is
+designed to quantify this.
