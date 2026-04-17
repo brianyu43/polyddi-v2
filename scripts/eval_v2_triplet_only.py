@@ -66,6 +66,7 @@ LOGGER = get_logger(__name__)
 # Order here is also the preferred display order in the comparison CSV.
 RUN_TO_CONFIG: list[tuple[str, str]] = [
     ("finetuned_symmetric_hard", "finetuned_symmetric_triplet_hard.yaml"),
+    ("finetuned_attention_hard", "finetuned_attention_triplet_hard.yaml"),
     ("frozen_symmetric_hard", "frozen_symmetric_triplet_hard.yaml"),
     ("finetuned_symmetric", "finetuned_symmetric_triplet.yaml"),
     ("frozen_symmetric", "frozen_symmetric_triplet.yaml"),
