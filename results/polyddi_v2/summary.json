@@ -1,0 +1,109 @@
+{
+  "polyddi_v2_runs": [
+    {
+      "run": "finetuned_attention",
+      "seed": 42,
+      "best_epoch": 100,
+      "best_val_auroc": 0.993609842037684,
+      "best_test_auroc": 0.9030409310461524,
+      "best_test_auprc": 0.9231222059107145,
+      "negative_sampling": {
+        "ratio": 1.0,
+        "strategy": "random"
+      },
+      "split_type": "drug_level",
+      "n_test_positive": 477,
+      "n_test_negative": 477
+    },
+    {
+      "run": "finetuned_symmetric",
+      "seed": 42,
+      "best_epoch": 100,
+      "best_val_auroc": 0.9968347815700678,
+      "best_test_auroc": 0.9405218675421595,
+      "best_test_auprc": 0.9475514671270424,
+      "negative_sampling": {
+        "ratio": 1.0,
+        "strategy": "random"
+      },
+      "split_type": "drug_level",
+      "n_test_positive": 477,
+      "n_test_negative": 477
+    },
+    {
+      "run": "finetuned_symmetric_hard",
+      "seed": 42,
+      "best_epoch": 99,
+      "best_val_auroc": 0.927588163277494,
+      "best_test_auroc": 0.762614875466424,
+      "best_test_auprc": 0.7252879993054966,
+      "negative_sampling": {
+        "ratio": 1.0,
+        "strategy": "hard"
+      },
+      "split_type": "drug_level",
+      "n_test_positive": 477,
+      "n_test_negative": 477
+    },
+    {
+      "run": "finetuned_symmetric_random_split",
+      "seed": 42,
+      "best_epoch": 100,
+      "best_val_auroc": 0.9921086194069508,
+      "best_test_auroc": 0.9881430013816559,
+      "best_test_auprc": 0.991068112437627,
+      "negative_sampling": {
+        "ratio": 1.0,
+        "strategy": "random"
+      },
+      "split_type": "random",
+      "n_test_positive": 388,
+      "n_test_negative": 388
+    },
+    {
+      "run": "frozen_attention",
+      "seed": 42,
+      "best_epoch": 26,
+      "best_val_auroc": 0.7934247066200842,
+      "best_test_auroc": 0.7097996299372827,
+      "best_test_auprc": 0.7537446130072568,
+      "negative_sampling": {
+        "ratio": 1.0,
+        "strategy": "random"
+      },
+      "split_type": "drug_level",
+      "n_test_positive": 477,
+      "n_test_negative": 477
+    },
+    {
+      "run": "frozen_symmetric",
+      "seed": 42,
+      "best_epoch": 27,
+      "best_val_auroc": 0.8053390665591686,
+      "best_test_auroc": 0.6964299056384021,
+      "best_test_auprc": 0.7529228136646375,
+      "negative_sampling": {
+        "ratio": 1.0,
+        "strategy": "random"
+      },
+      "split_type": "drug_level",
+      "n_test_positive": 477,
+      "n_test_negative": 477
+    },
+    {
+      "run": "frozen_symmetric_hard",
+      "seed": 42,
+      "best_epoch": 8,
+      "best_val_auroc": 0.6295798620442533,
+      "best_test_auroc": 0.585077067099139,
+      "best_test_auprc": 0.590774435961581,
+      "negative_sampling": {
+        "ratio": 1.0,
+        "strategy": "hard"
+      },
+      "split_type": "drug_level",
+      "n_test_positive": 477,
+      "n_test_negative": 477
+    }
+  ]
+}

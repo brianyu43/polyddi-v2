@@ -148,15 +148,24 @@ protocol.
 
 **Result (3 seeds, 42/43/44):** AUROC 0.6175 ± 0.0163 | AUPRC 0.6006 ±
 0.0188. This recovers **+3.2pt** over the best fixed aggregation
-(A3-supp min = 0.586) and still leaves a **+14.5pt residual** to PolyDDI
-v2 (0.763).
+(A3-supp min = 0.586).
 
-The claim therefore strengthens to: **the triplet-head gain is not
-recoverable by any aggregation of the three pair logits produced by the
-same encoder, whether fixed or learned.** The remaining 14.5pt lives in
-representational capacity that pair logits do not carry — the triplet
-head has access to the full drug embeddings directly, not just their
-pairwise dot products.
+**Important revision.** An earlier version of this claim reported the
+residual to v2 as "+14.5pt" based on v2's training-time reported AUROC
+(0.763). That number was measured under the all-graph negative pool,
+while the A3-supp2 MLP uses the triplet-only pool (see §"Evaluation
+pool asymmetry" below). Under the honest (triplet-only) protocol, v2
+finetuned_symmetric_hard reaches **0.660 ± 0.007**, so the A3-supp2 →
+v2 residual is **+0.042pt** — an order of magnitude smaller than the
+original claim.
+
+The claim therefore *weakens* to: **under honest evaluation, fixed
+aggregations of pair logits recover most of the distance from
+baseline-pairwise to v2 triplet, and a learnable MLP aggregation
+recovers nearly all of it**. The residual +0.042pt is within the error
+bars of the stronger non-pairwise learned baselines (Morgan+RF at
+0.648 ± 0.015) and does not constitute a statistically distinguishable
+advantage over them.
 
 Outstanding caveat: this still fixes the aggregation input to be the 3
 pair logits. It does not rule out aggregations over the raw pair
@@ -164,3 +173,114 @@ embeddings (e.g. concatenating the three pair hidden states). That
 class of baseline is effectively what the SymmetricPolynomial and
 Attention triplet heads already are, so the comparison circles back to
 the triplet head itself.
+
+## Evaluation pool asymmetry
+
+**Scope:** affects every comparison between the original v2
+training-time reported metrics (README, run_summary.json files under
+`artifacts/runs/triplet/*/seed-42/`) and any other baseline in this
+repository.
+
+**The asymmetry.** The v2 triplet trainer
+(`polyddi/training/triplet_trainer.py` lines 287-313) calls
+`augment_triplet_splits_with_negatives(..., drug_pool=torch.arange(num_nodes))`,
+supplying the full DrugBank graph pool of **1706 drugs** as the
+candidate set for hard-negative construction. Every baseline
+evaluation script in this repo (A1 Tanimoto, A2 Morgan+RF, A3-main,
+A3-supp, A3-supp2) calls the same function **without** a `drug_pool`
+argument, so the default activates — `torch.unique(triplets.reshape(-1))`
+— yielding a pool of only **260 drugs** (those that appear in any
+FAERS-derived triplet).
+
+Both protocols use the same hard-negative swap rule; they differ only
+in the candidate set from which the replacement drug is drawn. The
+smaller triplet-only pool is substantially harder because its members
+all carry a polypharmacy signal by construction, so replacing one with
+another yields chemically and pharmacologically more plausible
+negatives. The all-graph pool draws replacements from drugs that may
+never have been co-prescribed, producing trivially distinguishable
+negatives.
+
+**Magnitude of the inflation (per config, seed=42 original vs 3-seed
+honest mean, drug-level split):**
+
+| v2 config                          | Train neg | Original (all-graph) | Reeval (triplet-only) | Δ AUROC |
+|------------------------------------|-----------|-----------------------|------------------------|---------|
+| finetuned_symmetric_hard           | hard      | 0.7626                | 0.6601 ± 0.007         | −0.103  |
+| finetuned_attention_hard           | hard      | 0.6574                | 0.4927 ± 0.002         | −0.165  |
+| frozen_symmetric_hard              | hard      | 0.5851                | 0.5616 ± 0.013         | −0.024  |
+| finetuned_symmetric                | random    | 0.9405                | 0.5948 ± 0.001         | **−0.346** |
+| frozen_symmetric                   | random    | 0.6964                | 0.5305 ± 0.015         | −0.166  |
+| finetuned_attention                | random    | 0.9030                | 0.6061 ± 0.001         | −0.297  |
+| frozen_attention                   | random    | 0.7098                | 0.5229 ± 0.015         | −0.187  |
+| finetuned_symmetric_random_split   | random    | 0.9881                | 0.6972 ± 0.001         | −0.291  |
+
+Numbers come from `results/v2_triplet_only_reeval/comparison.csv`.
+
+**What the pattern shows.**
+
+- **Random-negative-trained configs collapse further** (−0.166 to
+  −0.346) than hard-negative-trained configs (−0.024 to −0.165). A
+  model trained under easy negatives is heavily penalized when
+  evaluated under harder negatives — whereas hard-neg-trained models
+  are somewhat robust to the pool shift. This quantifies the "cost of
+  training on easy negatives" independent of the usual training-time
+  val/test metric.
+- **All methods converge within a narrow band under honest
+  protocol.** Morgan+RF 0.648 ± 0.015, v2 finetuned_symmetric_hard
+  0.660 ± 0.007, A3-supp2 MLP 0.618 ± 0.016. The v2-vs-Morgan+RF gap
+  (+0.012pt) falls within Morgan+RF's error bar.
+- **The reported ceiling of the task is well below 0.7.** The original
+  0.98 and 0.94 numbers were artifacts of easy negatives plus (for
+  0.98) a random split that leaked drug identities across train/test.
+
+**Mitigation in this paper.** All baselines and v2 re-evaluation use
+the triplet-only default pool. Numbers in `results/summary_table.csv`
+are on that protocol. The paper reports honest numbers; the
+training-time all-graph figures survive only in
+`results/v2_triplet_only_reeval/comparison.csv` for provenance.
+
+**What is not yet addressed.** The "correct" pool size for triplet DDI
+evaluation is itself a modeling choice. A larger pool that includes
+drugs with some polypharmacy record but not necessarily triplet
+participation might give a different answer. The 260-drug
+triplet-only pool is specific to this FAERS mining snapshot; other
+datasets would produce different pool sizes. The pool effect is
+real, but its absolute magnitude is dataset-dependent.
+
+## Training-time validation metric is not a proxy for honest generalization
+
+**Scope:** affects early-stopping decisions and model-selection
+heuristics when the training-time val metric uses the all-graph pool
+but the final evaluation uses triplet-only.
+
+**Empirical demonstration — finetuned_attention_hard.** This config
+trained for all 100 epochs with `patience=10` early stopping never
+triggering. Training-time val AUROC climbed monotonically from 0.508
+(epoch 1) to 0.955 (epoch 100) under the all-graph pool, while the
+train loss fell from 0.694 to 0.277. By the training-time metric the
+model is improving straight through. Under the honest triplet-only
+protocol, the same final checkpoint scores **0.493 ± 0.002** on the
+test set — worse than chance.
+
+**Why it happens.** The attention head has enough flexibility to
+memorize the training distribution of all-graph hard negatives
+(chemically-unrelated drug replacements drawn from 1706 candidates).
+Nothing in the training signal pushes the model toward features that
+generalize to the narrower triplet-only distribution. Symmetric
+polynomial, a closed kernel with fewer learnable couplings, overfits
+the all-graph distribution less and degrades only −0.103pt between
+pools for the same setup (0.7626 → 0.6601).
+
+**Consequence.** Practitioners reproducing this repo must not use
+training-time val metrics as a final report. The honest evaluation
+(`scripts/eval_v2_triplet_only.py`) is the source of truth for any
+AUROC quoted in the paper.
+
+**Possible future work.** Use the triplet-only pool for validation
+during training as well, so early stopping is driven by the same
+metric the paper reports. This was not done for the current v2
+checkpoints — they were trained against the all-graph val metric
+and are reused as-is at inference time. A clean re-training pass
+under the honest protocol could tighten or shift the numbers, but
+is outside the scope of this submission.

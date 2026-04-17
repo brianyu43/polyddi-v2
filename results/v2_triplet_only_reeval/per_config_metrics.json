@@ -1,0 +1,566 @@
+{
+  "entries": [
+    {
+      "config_yaml": "configs/models/finetuned_symmetric_triplet_hard.yaml",
+      "encoder_mode": "finetuned",
+      "head_variant": "unknown",
+      "original": {
+        "auprc": 0.7252879993054966,
+        "auroc": 0.762614875466424,
+        "best_epoch": 99,
+        "negative_sampling": {
+          "ratio": 1.0,
+          "strategy": "hard"
+        },
+        "split_sizes": {
+          "test": {
+            "negative": 477,
+            "positive": 477
+          },
+          "train": {
+            "negative": 1280,
+            "positive": 1280
+          },
+          "val": {
+            "negative": 183,
+            "positive": 183
+          }
+        }
+      },
+      "original_source": "artifacts/runs/triplet/finetuned_symmetric_hard/seed-42/run_summary.json",
+      "reeval_per_seed": [
+        {
+          "auprc": 0.5876907027622178,
+          "auroc": 0.6529673140566696,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 42
+        },
+        {
+          "auprc": 0.6167017952935443,
+          "auroc": 0.6668468634767436,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 43
+        },
+        {
+          "auprc": 0.6053675912886426,
+          "auroc": 0.6603641733581214,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 44
+        }
+      ],
+      "reeval_source": "triplet_only_pool_3seed",
+      "reeval_summary": {
+        "auprc_mean": 0.6032533631148015,
+        "auprc_std": 0.014620647832554973,
+        "auroc_mean": 0.6600594502971783,
+        "auroc_std": 0.006944790503245712,
+        "n_seeds": 3
+      },
+      "run": "finetuned_symmetric_hard",
+      "run_dir": "artifacts/runs/triplet/finetuned_symmetric_hard/seed-42",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "train_neg_strategy": "hard",
+      "train_split": "drug_level"
+    },
+    {
+      "config_yaml": "configs/models/finetuned_attention_triplet_hard.yaml",
+      "encoder_mode": "finetuned",
+      "head_variant": "unknown",
+      "original": {
+        "auprc": 0.6070357805433209,
+        "auroc": 0.6573535681165917,
+        "best_epoch": 100,
+        "negative_sampling": {
+          "ratio": 1.0,
+          "strategy": "hard"
+        },
+        "split_sizes": {
+          "test": {
+            "negative": 477,
+            "positive": 477
+          },
+          "train": {
+            "negative": 1280,
+            "positive": 1280
+          },
+          "val": {
+            "negative": 183,
+            "positive": 183
+          }
+        }
+      },
+      "original_source": "artifacts/runs/triplet/finetuned_attention_hard/seed-42/run_summary.json",
+      "reeval_per_seed": [
+        {
+          "auprc": 0.4654303061053732,
+          "auroc": 0.49160766319897675,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 42
+        },
+        {
+          "auprc": 0.47191864727225474,
+          "auroc": 0.4951896241797749,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 43
+        },
+        {
+          "auprc": 0.46935837524135815,
+          "auroc": 0.49134396055008367,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 44
+        }
+      ],
+      "reeval_source": "triplet_only_pool_3seed",
+      "reeval_summary": {
+        "auprc_mean": 0.4689024428729954,
+        "auprc_std": 0.0032681108484647553,
+        "auroc_mean": 0.4927137493096117,
+        "auroc_std": 0.002148220670994322,
+        "n_seeds": 3
+      },
+      "run": "finetuned_attention_hard",
+      "run_dir": "artifacts/runs/triplet/finetuned_attention_hard/seed-42",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "train_neg_strategy": "hard",
+      "train_split": "drug_level"
+    },
+    {
+      "config_yaml": "configs/models/frozen_symmetric_triplet_hard.yaml",
+      "encoder_mode": "frozen",
+      "head_variant": "unknown",
+      "original": {
+        "auprc": 0.590774435961581,
+        "auroc": 0.585077067099139,
+        "best_epoch": 8,
+        "negative_sampling": {
+          "ratio": 1.0,
+          "strategy": "hard"
+        },
+        "split_sizes": {
+          "test": {
+            "negative": 477,
+            "positive": 477
+          },
+          "train": {
+            "negative": 1280,
+            "positive": 1280
+          },
+          "val": {
+            "negative": 183,
+            "positive": 183
+          }
+        }
+      },
+      "original_source": "artifacts/runs/triplet/frozen_symmetric_hard/seed-42/run_summary.json",
+      "reeval_per_seed": [
+        {
+          "auprc": 0.551764224663,
+          "auroc": 0.5568213282702424,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 42
+        },
+        {
+          "auprc": 0.5602025168227704,
+          "auroc": 0.5522329021795023,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 43
+        },
+        {
+          "auprc": 0.5771844615700378,
+          "auroc": 0.5757771536815088,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 44
+        }
+      ],
+      "reeval_source": "triplet_only_pool_3seed",
+      "reeval_summary": {
+        "auprc_mean": 0.5630504010186027,
+        "auprc_std": 0.012947198322306442,
+        "auroc_mean": 0.5616104613770845,
+        "auroc_std": 0.012481377793886486,
+        "n_seeds": 3
+      },
+      "run": "frozen_symmetric_hard",
+      "run_dir": "artifacts/runs/triplet/frozen_symmetric_hard/seed-42",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "train_neg_strategy": "hard",
+      "train_split": "drug_level"
+    },
+    {
+      "config_yaml": "configs/models/finetuned_symmetric_triplet.yaml",
+      "encoder_mode": "finetuned",
+      "head_variant": "unknown",
+      "original": {
+        "auprc": 0.9475514671270424,
+        "auroc": 0.9405218675421595,
+        "best_epoch": 100,
+        "negative_sampling": {
+          "ratio": 1.0,
+          "strategy": "random"
+        },
+        "split_sizes": {
+          "test": {
+            "negative": 477,
+            "positive": 477
+          },
+          "train": {
+            "negative": 1280,
+            "positive": 1280
+          },
+          "val": {
+            "negative": 183,
+            "positive": 183
+          }
+        }
+      },
+      "original_source": "artifacts/runs/triplet/finetuned_symmetric/seed-42/run_summary.json",
+      "reeval_per_seed": [
+        {
+          "auprc": 0.5390284784270379,
+          "auroc": 0.5946978187395892,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 42
+        },
+        {
+          "auprc": 0.5483014829837801,
+          "auroc": 0.5955548523484918,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 43
+        },
+        {
+          "auprc": 0.541712555284475,
+          "auroc": 0.5942802895455085,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 44
+        }
+      ],
+      "reeval_source": "triplet_only_pool_3seed",
+      "reeval_summary": {
+        "auprc_mean": 0.5430141722317644,
+        "auprc_std": 0.004771562467938925,
+        "auroc_mean": 0.5948443202111965,
+        "auroc_std": 0.0006497881159074185,
+        "n_seeds": 3
+      },
+      "run": "finetuned_symmetric",
+      "run_dir": "artifacts/runs/triplet/finetuned_symmetric/seed-42",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "train_neg_strategy": "random",
+      "train_split": "drug_level"
+    },
+    {
+      "config_yaml": "configs/models/frozen_symmetric_triplet.yaml",
+      "encoder_mode": "frozen",
+      "head_variant": "unknown",
+      "original": {
+        "auprc": 0.7529228136646375,
+        "auroc": 0.6964299056384021,
+        "best_epoch": 27,
+        "negative_sampling": {
+          "ratio": 1.0,
+          "strategy": "random"
+        },
+        "split_sizes": {
+          "test": {
+            "negative": 477,
+            "positive": 477
+          },
+          "train": {
+            "negative": 1280,
+            "positive": 1280
+          },
+          "val": {
+            "negative": 183,
+            "positive": 183
+          }
+        }
+      },
+      "original_source": "artifacts/runs/triplet/frozen_symmetric/seed-42/run_summary.json",
+      "reeval_per_seed": [
+        {
+          "auprc": 0.537031090909762,
+          "auroc": 0.5251726153589212,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 42
+        },
+        {
+          "auprc": 0.548266760614671,
+          "auroc": 0.5192568859354192,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 43
+        },
+        {
+          "auprc": 0.5704882383575594,
+          "auroc": 0.5470423550404564,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 44
+        }
+      ],
+      "reeval_source": "triplet_only_pool_3seed",
+      "reeval_summary": {
+        "auprc_mean": 0.5519286966273308,
+        "auprc_std": 0.017026523730830224,
+        "auroc_mean": 0.5304906187782655,
+        "auroc_std": 0.014636220264223381,
+        "n_seeds": 3
+      },
+      "run": "frozen_symmetric",
+      "run_dir": "artifacts/runs/triplet/frozen_symmetric/seed-42",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "train_neg_strategy": "random",
+      "train_split": "drug_level"
+    },
+    {
+      "config_yaml": "configs/models/finetuned_attention_triplet.yaml",
+      "encoder_mode": "finetuned",
+      "head_variant": "unknown",
+      "original": {
+        "auprc": 0.9231222059107145,
+        "auroc": 0.9030409310461524,
+        "best_epoch": 100,
+        "negative_sampling": {
+          "ratio": 1.0,
+          "strategy": "random"
+        },
+        "split_sizes": {
+          "test": {
+            "negative": 477,
+            "positive": 477
+          },
+          "train": {
+            "negative": 1280,
+            "positive": 1280
+          },
+          "val": {
+            "negative": 183,
+            "positive": 183
+          }
+        }
+      },
+      "original_source": "artifacts/runs/triplet/finetuned_attention/seed-42/run_summary.json",
+      "reeval_per_seed": [
+        {
+          "auprc": 0.5740151029240372,
+          "auroc": 0.6044855820576718,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 42
+        },
+        {
+          "auprc": 0.5833121859854452,
+          "auroc": 0.6068940662508954,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 43
+        },
+        {
+          "auprc": 0.584088540797823,
+          "auroc": 0.6069907572221562,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 44
+        }
+      ],
+      "reeval_source": "triplet_only_pool_3seed",
+      "reeval_summary": {
+        "auprc_mean": 0.5804719432357685,
+        "auprc_std": 0.005605245026497401,
+        "auroc_mean": 0.6061234685102411,
+        "auroc_std": 0.0014192749239007553,
+        "n_seeds": 3
+      },
+      "run": "finetuned_attention",
+      "run_dir": "artifacts/runs/triplet/finetuned_attention/seed-42",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "train_neg_strategy": "random",
+      "train_split": "drug_level"
+    },
+    {
+      "config_yaml": "configs/models/frozen_attention_triplet.yaml",
+      "encoder_mode": "frozen",
+      "head_variant": "unknown",
+      "original": {
+        "auprc": 0.7537446130072568,
+        "auroc": 0.7097996299372827,
+        "best_epoch": 26,
+        "negative_sampling": {
+          "ratio": 1.0,
+          "strategy": "random"
+        },
+        "split_sizes": {
+          "test": {
+            "negative": 477,
+            "positive": 477
+          },
+          "train": {
+            "negative": 1280,
+            "positive": 1280
+          },
+          "val": {
+            "negative": 183,
+            "positive": 183
+          }
+        }
+      },
+      "original_source": "artifacts/runs/triplet/frozen_attention/seed-42/run_summary.json",
+      "reeval_per_seed": [
+        {
+          "auprc": 0.5334378947959888,
+          "auroc": 0.5198370317629841,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 42
+        },
+        {
+          "auprc": 0.5402253536820159,
+          "auroc": 0.5093812217343723,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 43
+        },
+        {
+          "auprc": 0.5606993875783444,
+          "auroc": 0.5395224345028545,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 44
+        }
+      ],
+      "reeval_source": "triplet_only_pool_3seed",
+      "reeval_summary": {
+        "auprc_mean": 0.5447875453521164,
+        "auprc_std": 0.014191808968791008,
+        "auroc_mean": 0.522913562666737,
+        "auroc_std": 0.015304311764664203,
+        "n_seeds": 3
+      },
+      "run": "frozen_attention",
+      "run_dir": "artifacts/runs/triplet/frozen_attention/seed-42",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "train_neg_strategy": "random",
+      "train_split": "drug_level"
+    },
+    {
+      "config_yaml": "configs/models/finetuned_symmetric_triplet.yaml",
+      "encoder_mode": "finetuned",
+      "head_variant": "unknown",
+      "original": {
+        "auprc": 0.991068112437627,
+        "auroc": 0.9881430013816559,
+        "best_epoch": 100,
+        "negative_sampling": {
+          "ratio": 1.0,
+          "strategy": "random"
+        },
+        "split_sizes": {
+          "test": {
+            "negative": 388,
+            "positive": 388
+          },
+          "train": {
+            "negative": 1358,
+            "positive": 1358
+          },
+          "val": {
+            "negative": 194,
+            "positive": 194
+          }
+        }
+      },
+      "original_source": "artifacts/runs/triplet/finetuned_symmetric_random_split/seed-42/run_summary.json",
+      "reeval_per_seed": [
+        {
+          "auprc": 0.677383080243597,
+          "auroc": 0.6963200295346967,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 42
+        },
+        {
+          "auprc": 0.6758749317885065,
+          "auroc": 0.6977220486179784,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 43
+        },
+        {
+          "auprc": 0.6711288528043733,
+          "auroc": 0.697634147735014,
+          "n_positive": 477,
+          "n_test": 954,
+          "seed": 44
+        }
+      ],
+      "reeval_source": "triplet_only_pool_3seed",
+      "reeval_summary": {
+        "auprc_mean": 0.674795621612159,
+        "auprc_std": 0.003263820316432904,
+        "auroc_mean": 0.6972254086292297,
+        "auroc_std": 0.0007853121162438979,
+        "n_seeds": 3
+      },
+      "run": "finetuned_symmetric_random_split",
+      "run_dir": "artifacts/runs/triplet/finetuned_symmetric_random_split/seed-42",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "train_neg_strategy": "random",
+      "train_split": "random"
+    }
+  ],
+  "eval_protocol": {
+    "pool": "triplet_only (default)",
+    "ratio": 1.0,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "strategy": "hard"
+  }
+}

@@ -1,0 +1,286 @@
+{
+  "best_epoch": 100,
+  "best_model_path": "artifacts/runs/triplet/seed-42/best_model.pt",
+  "best_score": 0.9553286153662397,
+  "best_test_auprc": 0.6070357805433209,
+  "best_test_auroc": 0.6573535681165917,
+  "best_test_metrics": {
+    "auprc": 0.6070357805433209,
+    "auroc": 0.6573535681165917,
+    "f1": 0.1684981684981685,
+    "loss": 1.2924834489822388,
+    "precision": 0.6666666666666666,
+    "recall": 0.09643605870020965,
+    "threshold": 0.5
+  },
+  "best_val_auprc": 0.958544427603678,
+  "best_val_auroc": 0.9553286153662397,
+  "best_val_metrics": {
+    "auprc": 0.958544427603678,
+    "auroc": 0.9553286153662397,
+    "f1": 0.8947368421052632,
+    "loss": 0.27955538034439087,
+    "precision": 0.8629441624365483,
+    "recall": 0.9289617486338798,
+    "threshold": 0.5
+  },
+  "config": {
+    "encoder": {
+      "checkpoint": "artifacts/runs/pairwise/sage/seed-42/best_model.pt",
+      "freeze": false,
+      "type": "sage"
+    },
+    "head": {
+      "hidden_dim": 64,
+      "type": "attention_pool"
+    },
+    "negative_sampling": {
+      "ratio": 1.0,
+      "strategy": "hard"
+    }
+  },
+  "history_path": "artifacts/runs/triplet/seed-42/history.json",
+  "negative_sampling": {
+    "ratio": 1.0,
+    "strategy": "hard"
+  },
+  "run_metadata": {
+    "config": {
+      "encoder": {
+        "checkpoint": "artifacts/runs/pairwise/sage/seed-42/best_model.pt",
+        "freeze": false,
+        "type": "sage"
+      },
+      "head": {
+        "hidden_dim": 64,
+        "type": "attention_pool"
+      },
+      "negative_sampling": {
+        "ratio": 1.0,
+        "strategy": "hard"
+      }
+    },
+    "drugbank_dir": "artifacts/data/drugbank/seed-42",
+    "pairwise_stats": {
+      "dataset": "drugbank",
+      "edge_type_vocab": {
+        "1": 0,
+        "10": 1,
+        "11": 2,
+        "12": 3,
+        "13": 4,
+        "14": 5,
+        "15": 6,
+        "16": 7,
+        "17": 8,
+        "18": 9,
+        "19": 10,
+        "2": 11,
+        "20": 12,
+        "21": 13,
+        "22": 14,
+        "23": 15,
+        "24": 16,
+        "25": 17,
+        "26": 18,
+        "27": 19,
+        "28": 20,
+        "29": 21,
+        "3": 22,
+        "30": 23,
+        "31": 24,
+        "32": 25,
+        "33": 26,
+        "34": 27,
+        "35": 28,
+        "36": 29,
+        "37": 30,
+        "38": 31,
+        "39": 32,
+        "4": 33,
+        "40": 34,
+        "41": 35,
+        "42": 36,
+        "43": 37,
+        "44": 38,
+        "45": 39,
+        "46": 40,
+        "47": 41,
+        "48": 42,
+        "49": 43,
+        "5": 44,
+        "50": 45,
+        "51": 46,
+        "52": 47,
+        "53": 48,
+        "54": 49,
+        "55": 50,
+        "56": 51,
+        "57": 52,
+        "58": 53,
+        "59": 54,
+        "6": 55,
+        "60": 56,
+        "61": 57,
+        "62": 58,
+        "63": 59,
+        "64": 60,
+        "65": 61,
+        "66": 62,
+        "67": 63,
+        "68": 64,
+        "69": 65,
+        "7": 66,
+        "70": 67,
+        "71": 68,
+        "72": 69,
+        "73": 70,
+        "74": 71,
+        "75": 72,
+        "76": 73,
+        "77": 74,
+        "78": 75,
+        "79": 76,
+        "8": 77,
+        "80": 78,
+        "81": 79,
+        "82": 80,
+        "83": 81,
+        "84": 82,
+        "85": 83,
+        "86": 84,
+        "9": 85
+      },
+      "feature_dim": 1024,
+      "feature_method": "morgan",
+      "invalid_smiles_count": 1,
+      "invalid_smiles_ids": [
+        "DB11630"
+      ],
+      "num_drugs": 1706,
+      "num_edges": 134265,
+      "pairwise_split": "tdc_standard",
+      "split_sizes": {
+        "test": 38362,
+        "train": 134265,
+        "val": 19181
+      }
+    },
+    "seed": 42,
+    "triplet_dir": "artifacts/faers/triplet_dataset/seed-42",
+    "triplet_stats": {
+      "n_dropped_unmapped_triplets": 602,
+      "n_drugs_covered": 260,
+      "n_triplets": 1940,
+      "pairwise_num_drugs": 1706,
+      "s1_count": 180,
+      "s2_count": 480,
+      "scenario_counts": {
+        "test": {
+          "S1": 0,
+          "S2": 477,
+          "train": 0
+        },
+        "train": {
+          "S1": 0,
+          "S2": 0,
+          "train": 1280
+        },
+        "val": {
+          "S1": 180,
+          "S2": 3,
+          "train": 0
+        }
+      },
+      "seed": 42,
+      "split": "drug_level",
+      "split_sizes": {
+        "test": 477,
+        "train": 1280,
+        "val": 183
+      }
+    }
+  },
+  "seed": 42,
+  "split_sizes": {
+    "test": {
+      "negative": 477,
+      "positive": 477
+    },
+    "train": {
+      "negative": 1280,
+      "positive": 1280
+    },
+    "val": {
+      "negative": 183,
+      "positive": 183
+    }
+  },
+  "stopped_early": false,
+  "test_by_scenario": {
+    "S1": {
+      "metrics": null,
+      "n_negative": 477,
+      "n_positive": 0
+    },
+    "S2": {
+      "metrics": {
+        "auprc": 0.6070357805433209,
+        "auroc": 0.6573535681165917,
+        "f1": 0.1684981684981685,
+        "precision": 0.6666666666666666,
+        "recall": 0.09643605870020965,
+        "threshold": 0.5
+      },
+      "n_negative": 477,
+      "n_positive": 477
+    }
+  },
+  "training": {
+    "batch_size": 256,
+    "device": null,
+    "encoder_lr_scale": 0.1,
+    "epochs": 100,
+    "lr": 0.001,
+    "negative_sampling": {
+      "ratio": 1.0,
+      "strategy": "hard"
+    },
+    "patience": 10,
+    "seed": 42,
+    "threshold": 0.5,
+    "weight_decay": 0.0
+  },
+  "triplet_stats": {
+    "n_dropped_unmapped_triplets": 602,
+    "n_drugs_covered": 260,
+    "n_triplets": 1940,
+    "pairwise_num_drugs": 1706,
+    "s1_count": 180,
+    "s2_count": 480,
+    "scenario_counts": {
+      "test": {
+        "S1": 0,
+        "S2": 477,
+        "train": 0
+      },
+      "train": {
+        "S1": 0,
+        "S2": 0,
+        "train": 1280
+      },
+      "val": {
+        "S1": 180,
+        "S2": 3,
+        "train": 0
+      }
+    },
+    "seed": 42,
+    "split": "drug_level",
+    "split_sizes": {
+      "test": 477,
+      "train": 1280,
+      "val": 183
+    }
+  }
+}
