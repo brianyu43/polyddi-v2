@@ -72,18 +72,20 @@ in canonical order, so the representation is order-invariant.
 
 The candidate pool for negative generation, **by default**, is the set of
 all drug indices that appear in **any** observed triplet (across all
-splits): `torch.unique(triplets.reshape(-1))`.
+splits): `torch.unique(triplets.reshape(-1))`. Under the seed-42 FAERS
+snapshot this pool contains **260 drugs**.
 
-Pool constraints explicitly **not** applied:
+Callers may override the pool via the `drug_pool` argument to
+`augment_triplet_splits_with_negatives`. The override used in the v2
+triplet trainer passes the full DrugBank graph as the pool (see §2.8).
+
+Pool constraints explicitly **not** applied (in either the default or
+the training-time override):
 
 - No ATC class filter.
 - No graph-degree filter.
 - No co-occurrence filter.
 - No minimum-frequency filter.
-
-Callers may override the pool via the `drug_pool` argument to
-`augment_triplet_splits_with_negatives`, but the current training and
-baseline scripts do not override it.
 
 ### 2.3 Random strategy (`_sample_random_triplet`, negative_sampling.py:191-193)
 
@@ -157,6 +159,58 @@ Per split: `n_negative = max(1, round(n_positive * ratio))`, with the
 paper default `ratio = 1.0`. A single positive always yields a single
 negative (prevents empty negative sets in tiny splits).
 
+### 2.8 Negative pool selection for evaluation
+
+The candidate pool (§2.2) affects both training and evaluation. This
+repository uses two different pool conventions, and the paper's
+evaluation protocol requires care to keep them apart.
+
+**Training-time convention (v2 triplet runs).** The triplet trainer
+(`polyddi/training/triplet_trainer.py`, `_build_train_augmented_split`
+lines 287-295 and `_build_eval_negative_cache` lines 305-313) passes
+`drug_pool=torch.arange(self._num_nodes(graph))`, i.e. the **full
+DrugBank graph pool of 1706 drugs**, to every hard-negative call —
+train, val, and test alike. This is the pool under which all
+`artifacts/runs/triplet/*/seed-42/run_summary.json` numbers were
+measured.
+
+**Evaluation-time convention (paper reporting).** Every script in
+`scripts/b*_baseline_*.py`, `scripts/eval_v2_triplet_only.py`, and
+`scripts/aggregate_predictions.py` omits the `drug_pool` argument,
+which activates the default §2.2 pool — **260 drugs that appear in any
+FAERS-derived triplet**. This is the pool under which every number in
+`results/` (summary table, comparison CSV, predictions parquet) is
+reported.
+
+**Why the evaluation-time convention.** The training-time pool includes
+drugs with no observed FAERS co-prescription, which makes the average
+hard negative chemically and pharmacologically unrelated to the
+positive it was corrupted from. The triplet-only pool restricts
+replacements to drugs that carry a polypharmacy signal by construction,
+so hard negatives retain more structural similarity to the positive.
+The paper's evaluation is intended to be a realistic lower bound on
+cold-start 3-way generalization, and the triplet-only pool yields
+more informative negatives for that goal.
+
+**Magnitude of the effect.** Re-evaluating v2 checkpoints under the
+triplet-only pool lowers reported AUROC by 0.024-0.346pt depending on
+configuration (see `docs/KNOWN_LIMITATIONS.md` §"Evaluation pool
+asymmetry"). Hard-negative-trained configs are least affected;
+random-negative-trained configs collapse by up to 0.35pt. Paper
+numbers consistently use the triplet-only pool; the all-graph pool
+figures are preserved only in `results/v2_triplet_only_reeval/` as a
+provenance record and as the subject of the methodology critique in
+§Discussion.
+
+**Why the training-time convention was not changed for the v2
+checkpoints.** The v2 triplet runs predate this pool analysis and were
+trained under the all-graph pool. Re-training them under the
+triplet-only pool would be the cleanest option but is outside the
+scope of this submission. The current checkpoints are therefore used
+as-is at inference time, with the pool mismatch acknowledged as a
+limitation of the evaluation protocol rather than as a deliberate
+methodological choice.
+
 ## 3. Seed determinism
 
 ### 3.1 Per-split seed offsets (negative_sampling.py:72, 216-218)
@@ -193,8 +247,10 @@ fixed seed.
 
 ## 4. Drug-level split × hard negative interaction
 
-This is the regime the paper's headline AUROC 0.763 was measured in. The
-interaction has three non-obvious consequences worth stating explicitly:
+This is the regime the paper's headline AUROC 0.660 ± 0.007 was
+measured in (finetuned_symmetric_hard, triplet-only pool, 3 seeds —
+see §2.8). The interaction has three non-obvious consequences worth
+stating explicitly:
 
 1. **Test hard negatives always include at least one test-exclusive
    drug.** They are swaps of test positives (§2.6); every test positive

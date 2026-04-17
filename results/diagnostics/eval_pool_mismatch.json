@@ -1,0 +1,78 @@
+{
+  "checkpoint": "artifacts/runs/triplet/finetuned_symmetric_hard/seed-42",
+  "pool_sizes": {
+    "all_graph": 1706,
+    "triplet_only": 260
+  },
+  "ratio": 1.0,
+  "results": {
+    "all_graph_pool": {
+      "per_seed": [
+        {
+          "auprc": 0.7252879993054966,
+          "auroc": 0.7626148754664241,
+          "seed": 42
+        },
+        {
+          "auprc": 0.7576267583329994,
+          "auroc": 0.7754352192467775,
+          "seed": 43
+        },
+        {
+          "auprc": 0.7511357970829005,
+          "auroc": 0.7766438563875375,
+          "seed": 44
+        }
+      ],
+      "single_seed_42": {
+        "auprc": 0.7252879993054966,
+        "auroc": 0.7626148754664241,
+        "seed": 42
+      },
+      "summary": {
+        "auprc_mean": 0.7446835182404655,
+        "auprc_std": 0.017107681331937546,
+        "auroc_mean": 0.771564650366913,
+        "auroc_std": 0.007774255849376973,
+        "n_seeds": 3
+      }
+    },
+    "triplet_only_pool": {
+      "per_seed": [
+        {
+          "auprc": 0.5876907027622178,
+          "auroc": 0.6529673140566696,
+          "seed": 42
+        },
+        {
+          "auprc": 0.6167017952935443,
+          "auroc": 0.6668468634767436,
+          "seed": 43
+        },
+        {
+          "auprc": 0.6053675912886426,
+          "auroc": 0.6603641733581214,
+          "seed": 44
+        }
+      ],
+      "single_seed_42": {
+        "auprc": 0.5876907027622178,
+        "auroc": 0.6529673140566696,
+        "seed": 42
+      },
+      "summary": {
+        "auprc_mean": 0.6032533631148015,
+        "auprc_std": 0.014620647832554973,
+        "auroc_mean": 0.6600594502971783,
+        "auroc_std": 0.006944790503245712,
+        "n_seeds": 3
+      }
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "strategy": "hard"
+}

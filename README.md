@@ -1,40 +1,66 @@
 # PolyDDI v2: Higher-Order Drug-Drug Interaction Prediction
 
-**PolyDDI** is an open-source PyTorch framework for predicting emergent drug-drug-drug interactions — adverse effects that arise only when three or more drugs are taken together and cannot be predicted from any pairwise combination. It uses Graph Neural Networks (GraphSAGE) trained on DrugBank pairwise DDI data and mines higher-order interaction signals from FDA FAERS adverse-event reports, achieving **AUROC 0.763** on hard-negative 3-way DDI prediction with finetuned encoders.
+**PolyDDI** is an open-source PyTorch framework for predicting emergent drug-drug-drug interactions — adverse effects that arise only when three or more drugs are taken together. It uses Graph Neural Networks (GraphSAGE) trained on DrugBank pairwise DDI data and mines higher-order interaction signals from FDA FAERS adverse-event reports.
 
-## Key Results
+Under an honest evaluation protocol (drug-level split, hard negatives, triplet-only negative pool, 3-seed mean) the best v2 configuration reaches **AUROC 0.660 ± 0.007**, within the error bar of a supervised Morgan-fingerprint RandomForest baseline. Earlier quoted numbers above 0.76 were measured under an easier negative pool; see [`docs/PAPER_CLAIMS.md`](docs/PAPER_CLAIMS.md) and [`docs/KNOWN_LIMITATIONS.md`](docs/KNOWN_LIMITATIONS.md) for the full investigation.
 
-| Setting | Test AUROC | Interpretation |
-|---|---|---|
-| Finetuned SAGE + Hard Neg | **0.763** | Realistic performance |
-| Finetuned SAGE + Random Neg | 0.941 | Upper bound (trivial negatives) |
-| Frozen SAGE + Hard Neg | 0.585 | Pairwise embedding alone |
-| Random Split + Random Neg | 0.988 | Memorization ceiling |
+## Key Results — honest protocol (drug-level split, hard-neg, triplet-only pool, 3 seeds)
 
-Key findings:
+| Method                                         | Test AUROC        |
+|------------------------------------------------|-------------------|
+| Tanimoto similarity (best agg)                 | 0.5255 ± 0.0032   |
+| Pretrained pairwise GNN aggregation (M2 SAGE)  | 0.5704 ± 0.0094   |
+| Finetuned-encoder pairwise aggregation         | 0.5858 ± 0.0017   |
+| Learned MLP over sorted pair logits            | 0.6175 ± 0.0163   |
+| Morgan FP + RandomForest                       | 0.6480 ± 0.0151   |
+| **PolyDDI v2 (finetuned_symmetric + hard-neg)**| **0.6601 ± 0.0069** |
 
-- Permutation test confirms random negatives are trivial (shuffled AUROC 0.99, p=1.0)
-- Hard negatives give honest performance: **0.763 AUROC**
-- Finetuning encoder on triplet signal adds +0.178 over frozen (0.763 vs 0.585)
-- Drug-level split reveals cold-start challenge (S1=null, all test triplets are S2)
+All numbers from `results/summary_table.csv` (reproducer:
+`python scripts/aggregate_results.py`). Full per-configuration breakdown
+and the original-vs-honest pool comparison in
+`results/v2_triplet_only_reeval/comparison.csv`.
+
+### Key findings
+
+1. Under the honest protocol, six qualitatively different approaches —
+   from structural similarity to a trained triplet-specific GNN —
+   converge within a 0.14pt AUROC band. The v2-vs-Morgan+RF gap
+   (+0.012pt) is within Morgan+RF's 3-seed error bar.
+2. The negative candidate pool matters a lot. Switching from the
+   all-graph pool (1706 drugs) used during v2 training to the
+   triplet-only pool (260 drugs) used by every baseline lowers
+   reported v2 AUROC by 0.103pt for the headline config, and by up
+   to 0.346pt for random-negative-trained configs. Previously-quoted
+   "ceiling" numbers (0.988, 0.941, 0.763) were all inflated by the
+   easier pool. See `docs/KNOWN_LIMITATIONS.md` §"Evaluation pool
+   asymmetry".
+3. Encoder fine-tuning contributes +0.065-0.098pt over a frozen
+   pretrained encoder under the honest protocol (Claim 03 in
+   PAPER_CLAIMS.md).
+4. The attention-head variant (`finetuned_attention_triplet_hard`)
+   overfits training-time all-graph hard negatives — training val
+   AUROC reaches 0.955 while honest test AUROC falls to 0.493 — a
+   concrete counter-example to using training-time val for model
+   selection (Claim 04).
 
 ## What This Project Shows
 
 1. FAERS에서 통계적으로 유의한 emergent 3-drug interaction signal을 자동 추출할 수 있다
-2. Pairwise DDI graph 위의 GNN embedding으로 3-way interaction을 부분적으로 예측할 수 있다
-3. 이 접근의 ceiling은 hard negative 기준 AUROC 0.76이며, 한계는 transductive 구조에 있다
+2. Pairwise DDI graph 위의 GNN embedding으로 3-way interaction을 부분적으로 예측할 수 있다 (honest AUROC ~0.66)
+3. 3-way interaction 예측은 본질적으로 어렵고, GNN-basd / fingerprint-based / aggregation 방식 모두 honest protocol 하에서 좁은 성능 대역 (≤0.14pt)에 수렴한다
+4. Evaluation negative pool 선택이 reported AUROC를 최대 0.35pt까지 부풀릴 수 있으며, 이 효과는 기존 연구 비교 시 반드시 고려되어야 한다
 
 ## Known Limitations
 
 - **Transductive**: 그래프에 없는 신규 분자는 예측 불가
 - **FAERS ground truth는 noisy**: 관찰 편향, 보고 편향, confounding
 - **Drug-level split에서 S1 시나리오가 0**: split 구성의 한계
-- **Trivial negative problem**: random negative sampling은 평가를 부풀림. hard negative가 더 정직한 지표
+- **Evaluation pool asymmetry**: v2 training-time 숫자(all-graph pool)와 본 논문 표 숫자(triplet-only pool)가 다름. 자세한 내용은 `docs/KNOWN_LIMITATIONS.md` §"Evaluation pool asymmetry"
+- **Hard-negative structural bias**: 1-drug swap 방식의 hard negative는 3 pair 중 2개가 positive와 공유. 본질적 aggregation 편향 (`docs/KNOWN_LIMITATIONS.md` §"Hard-negative structural bias")
 
 ## Next Direction
 
-Inductive molecular encoder (SMILES/atom-level GNN)로의 확장.
-현재 v2 결과가 baseline 비교 대상이 됨.
+Inductive molecular encoder (SMILES/atom-level GNN)로의 확장 + 본 논문에서 수립한 honest evaluation protocol 하의 재벤치마킹.
 
 ## Quick Start
 
