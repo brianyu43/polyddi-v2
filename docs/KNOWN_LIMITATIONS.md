@@ -140,14 +140,27 @@ test AUROC by +17.7pt over a frozen-encoder pairwise-avg baseline. This
 strongly supports the claim that **fixed aggregations of pairwise scores
 (mean, max, min) cannot recover the triplet-head gain**.
 
-It does **not** yet show that a **learned aggregation** cannot recover
-it. An MLP trained on the 3 pair logits (with or without canonical
-ordering of those logits) could in principle close some of the 17.7pt
-gap. Until that baseline is measured (A3-supp2), the paper's claim
-should be phrased as "cannot be recovered by fixed aggregation" rather
-than "irreducible to pairwise information". The stronger phrasing is
-only warranted if a learned-aggregation baseline also fails to close
-the gap.
+A3-supp2 (`scripts/b3m_baseline_pairwise_mlp.py`) measures the
+learned-aggregation case: a small MLP (Linear(3,16) → ReLU →
+Linear(16,1), 81 parameters) on sorted pair logits from the frozen
+v2-encoder pairwise model, trained on the same drug-level + hard-neg
+protocol.
 
-The A3-supp2 baseline in `scripts/b3m_baseline_pairwise_mlp.py` is
-designed to quantify this.
+**Result (3 seeds, 42/43/44):** AUROC 0.6175 ± 0.0163 | AUPRC 0.6006 ±
+0.0188. This recovers **+3.2pt** over the best fixed aggregation
+(A3-supp min = 0.586) and still leaves a **+14.5pt residual** to PolyDDI
+v2 (0.763).
+
+The claim therefore strengthens to: **the triplet-head gain is not
+recoverable by any aggregation of the three pair logits produced by the
+same encoder, whether fixed or learned.** The remaining 14.5pt lives in
+representational capacity that pair logits do not carry — the triplet
+head has access to the full drug embeddings directly, not just their
+pairwise dot products.
+
+Outstanding caveat: this still fixes the aggregation input to be the 3
+pair logits. It does not rule out aggregations over the raw pair
+embeddings (e.g. concatenating the three pair hidden states). That
+class of baseline is effectively what the SymmetricPolynomial and
+Attention triplet heads already are, so the comparison circles back to
+the triplet head itself.

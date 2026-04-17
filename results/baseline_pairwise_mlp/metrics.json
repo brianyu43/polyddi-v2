@@ -1,0 +1,77 @@
+{
+  "baseline": "pairwise_mlp_sorted_logits",
+  "config": {
+    "batch_size": 256,
+    "early_stop_patience": 10,
+    "epochs_max": 50,
+    "feature": "sorted_pair_logits_min_median_max",
+    "feature_dim": 3,
+    "lr": 0.001,
+    "mlp_hidden": 16,
+    "negative_ratio": 1.0,
+    "negative_strategy": "hard",
+    "pairwise_run": "artifacts/runs/pairwise/sage_v2enc/seed-42",
+    "split": "drug_level",
+    "weight_decay": 0.0001
+  },
+  "per_seed": [
+    {
+      "best_val_auroc": 0.6639493565051211,
+      "epochs_run": 50,
+      "n_test": 954,
+      "n_test_positive": 477,
+      "n_train": 2560,
+      "n_val": 366,
+      "param_count": 81,
+      "seed": 42,
+      "test_metrics": {
+        "auprc": 0.5814121018785507,
+        "auroc": 0.5991280232409935
+      }
+    },
+    {
+      "best_val_auroc": 0.6654423840664099,
+      "epochs_run": 28,
+      "n_test": 954,
+      "n_test_positive": 477,
+      "n_train": 2560,
+      "n_val": 366,
+      "param_count": 81,
+      "seed": 43,
+      "test_metrics": {
+        "auprc": 0.6012846162278613,
+        "auroc": 0.6229843228775233
+      }
+    },
+    {
+      "best_val_auroc": 0.6561258920839679,
+      "epochs_run": 24,
+      "n_test": 954,
+      "n_test_positive": 477,
+      "n_train": 2560,
+      "n_val": 366,
+      "param_count": 81,
+      "seed": 44,
+      "test_metrics": {
+        "auprc": 0.619068081844731,
+        "auroc": 0.6303943673114196
+      }
+    }
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "summary": {
+    "auprc_mean": 0.600588266650381,
+    "auprc_std": 0.018837645390384804,
+    "auroc_mean": 0.6175022378099787,
+    "auroc_std": 0.016338176471026807,
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  }
+}
