@@ -65,9 +65,8 @@ Inductive molecular encoder (SMILES/atom-level GNN)로의 확장 + 본 논문에
 ## Quick Start
 
 ```bash
-git clone https://github.com/brianyu43/PolyDDI.git
-cd PolyDDI
-git checkout v2
+git clone https://github.com/brianyu43/polyddi-v2.git
+cd polyddi-v2
 ```
 
 ### Requirements
@@ -195,7 +194,7 @@ artifacts/
   title   = {PolyDDI: Higher-Order Drug-Drug Interaction Prediction
              with Graph Neural Networks},
   year    = {2026},
-  url     = {https://github.com/brianyu43/PolyDDI}
+  url     = {https://github.com/brianyu43/polyddi-v2}
 }
 ```
 
