@@ -37,3 +37,4 @@ run_m5_analysis.sh
 install_polyddi_deps.sh
 bootstrap_polyddi.sh
 HANDOFF_*.md
+pharmacy_jobs_*.md

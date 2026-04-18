@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "polyddi"
 version = "0.1.0"
 description = "PolyDDI v2 bootstrap for research-friendly data preparation."
-readme = "PolyDDI_v2_Rebuild_Plan.md"
+readme = "README.md"
 requires-python = "==3.11.*"
 dependencies = [
   "numpy>=1.26,<3",
